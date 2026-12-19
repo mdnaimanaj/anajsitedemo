@@ -1,0 +1,8 @@
+{
+  "name": "সুন্দরবন গ্রোসারি ও হোলসেল | Grocery & Wholesale",
+  "description": "আধুনিক গ্রোসারি সুপার শপ এবং পাইকারি সরবরাহ প্ল্যাটফর্ম — সরাসরি হোয়াটসঅ্যাপ অর্ডারিং ও ব্যবসায়িক অংশীদারিত্ব।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

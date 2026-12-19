@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+      - APP_BASE_URL=${APP_BASE_URL:-}
+      - APP_URL=${APP_URL:-}
+      - META_REDIRECT_URI=${META_REDIRECT_URI:-}
+      - TIKTOK_REDIRECT_URI=${TIKTOK_REDIRECT_URI:-}
+      - META_WEBHOOK_CALLBACK_URL=${META_WEBHOOK_CALLBACK_URL:-}
+      - ADMIN_PASSCODE=${ADMIN_PASSCODE:-}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY:-}
+      - META_APP_ID=${META_APP_ID:-}
+      - META_APP_SECRET=${META_APP_SECRET:-}
+      - META_WEBHOOK_VERIFY_TOKEN=${META_WEBHOOK_VERIFY_TOKEN:-}
+      - TIKTOK_CLIENT_KEY=${TIKTOK_CLIENT_KEY:-}
+      - TIKTOK_CLIENT_SECRET=${TIKTOK_CLIENT_SECRET:-}
+    volumes:
+      - app_data:/app/data
+
+volumes:
+  app_data:
+    driver: local
