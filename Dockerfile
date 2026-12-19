@@ -10,12 +10,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY package.json package-lock.json* ./
 
-RUN if [ -f package-lock.json ]; then \
-      npm ci --no-audit --no-fund; \
-    else \
-      npm install --no-audit --no-fund; \
-    fi
+RUN node --version && npm --version
 
+RUN if [ -f package-lock.json ]; then \
+      npm ci --no-audit --no-fund --verbose; \
+    else \
+      npm install --no-audit --no-fund --verbose; \
+    fi
 COPY . .
 
 RUN npm run build
